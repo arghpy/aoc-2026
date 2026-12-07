@@ -13,7 +13,6 @@ typedef ut_da_declare(KV) Dict;
 
 int main(void)
 {
-  // const char* input = "src/day1/input";
   const char* input = "./input";
   char* data = read_entire_file(input);
 
