@@ -8,7 +8,7 @@ if ! [[ "${ARG_DAY}" =~ ^day[0-9]+|all ]]; then
   echo "Expected: ^day[0-9]+"
 fi
 
-mkdir build/
+mkdir -p build/
 if [[ "${ARG_DAY}" == "all" ]]; then
   for dir in $(find src/ -type d -name 'day*'); do
     DAY="$(basename "${dir}")"
