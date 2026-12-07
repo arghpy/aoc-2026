@@ -12,3 +12,11 @@ Find top 3 least occurring numbers from file.
 ```console
 ./build.sh day1
 ```
+
+## Day 2
+
+[main.c](./src/day2/main.c)
+
+```console
+./build.sh day2
+```
