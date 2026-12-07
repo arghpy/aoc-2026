@@ -9,21 +9,31 @@ UTILS := $(THIRDPARTY)/utils/c
 INCLUDES := -I$(UTILS)
 LIBS     :=
 
-SRCS := $(wildcard $(SRC)/*.c)
-OBJS := $(SRCS:$(SRC)/%.c=$(BUILD)/%.o)
+# Selected day (default: day1)
+DAY ?= day1
 
-TARGET := $(BUILD)/main
+DAY_SRC   := $(SRC)/$(DAY)
+DAY_BUILD := $(BUILD)/$(DAY)
 
-.PHONY: all debug perf run bear clean
+SRCS := $(wildcard $(DAY_SRC)/*.c)
+OBJS := $(SRCS:$(DAY_SRC)/%.c=$(DAY_BUILD)/%.o)
 
-# default action. Builds target
+TARGET := $(DAY_BUILD)/main
+
+.PHONY: all debug perf run bear clean $(patsubst src/%,%,$(wildcard src/day*))
+
+# Build selected day
 all: $(TARGET)
+
+# Allow: make day1, make day2, ...
+$(patsubst src/%,%,$(wildcard src/day*)):
+	$(MAKE) DAY=$@ all
 
 $(TARGET): $(OBJS)
 	$(CC) $^ -o $@ $(LIBS)
 
-$(BUILD)/%.o: $(SRC)/%.c
-	mkdir -p $(BUILD)
+$(DAY_BUILD)/%.o: $(DAY_SRC)/%.c
+	mkdir -p $(DAY_BUILD)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 debug: CFLAGS += -ggdb
@@ -38,7 +48,7 @@ run: $(TARGET)
 
 bear:
 	@echo "Creating compile_commands.json..."
-	bear -- make -B all
+	bear -- $(MAKE) -B DAY=$(DAY) all
 
 clean:
 	@echo "Cleaning..."
